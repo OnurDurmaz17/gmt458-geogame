@@ -28,7 +28,6 @@ body {
     overflow: hidden;
 }
 
-/* HUD Bar */
 .hud-bar {
     display: flex;
     justify-content: space-between;
@@ -105,7 +104,6 @@ body {
     50% { opacity: 0.6; }
 }
 
-/* Main Layout */
 .game-container {
     display: grid;
     grid-template-columns: 380px 1fr;
@@ -184,7 +182,6 @@ body {
     border-left: 3px solid var(--accent);
 }
 
-/* Feedback Panel */
 .feedback-panel {
     background: var(--bg-dark);
     border: 1px solid var(--border);
@@ -209,7 +206,6 @@ body {
 .feedback-mid { border-color: var(--warning); }
 .feedback-bad { border-color: var(--danger); }
 
-/* Buttons */
 .action-buttons {
     margin-top: auto;
     display: flex;
@@ -272,7 +268,6 @@ body {
     margin-top: 0.5rem;
 }
 
-/* Map Area */
 .map-wrapper {
     position: relative;
     width: 100%;
@@ -301,7 +296,6 @@ body {
     pointer-events: none;
 }
 
-/* Modals */
 .modal-overlay {
     position: fixed;
     inset: 0;
