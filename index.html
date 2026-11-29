@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoTürkiye | Mekansal Tahmin Oyunu</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Üst Bilgi Çubuğu (HUD) -->
+    <header class="hud-bar">
+        <div class="brand">
+            <span class="logo-badge">GMT458</span>
+            <h1>GeoTürkiye</h1>
+        </div>
+
+        <div class="stats-group">
+            <div class="stat-box">
+                <span class="stat-label">TUR</span>
+                <span id="round-display" class="stat-value">1 / 8</span>
+            </div>
+            <div class="stat-box timer-box" id="timer-container">
+                <span class="stat-label">KALAN SÜRE</span>
+                <span id="timer-display" class="stat-value">75s</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">CAN</span>
+                <span id="lives-display" class="stat-value">❤️❤️❤️</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">SKOR</span>
+                <span id="score-display" class="stat-value">0</span>
+            </div>
+            <div class="stat-box highlight-box">
+                <span class="stat-label">REKOR</span>
+                <span id="highscore-display" class="stat-value">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ana Oyun Alanı -->
+    <main class="game-container">
+        <!-- Sol Panel: Coğrafi İpucu ve Kontrol Kartı -->
+        <aside class="clue-panel">
+            <div class="clue-header">
+                <span id="clue-category" class="badge">Kategori</span>
+                <span id="clue-difficulty" class="badge badge-diff">Zorluk</span>
+            </div>
+
+            <h2 id="clue-title">Hedef Konum Yükleniyor...</h2>
+            
+            <div class="geodetic-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Rakım (Ortalama)</span>
+                    <strong id="clue-elevation">- m</strong>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Coğrafi Bölge</span>
+                    <strong id="clue-region">-</strong>
+                </div>
+            </div>
+
+            <p id="clue-text" class="clue-description">
+                Harita üzerinden hedefin konumunu işaretleyin.
+            </p>
+
+            <!-- Tur Sonucu Geri Bildirim Alanı -->
+            <div id="feedback-panel" class="feedback-panel hidden">
+                <h3 id="feedback-title">Sonuç</h3>
+                <p id="feedback-distance"></p>
+                <p id="feedback-bearing"></p>
+                <p id="feedback-points"></p>
+            </div>
+
+            <!-- Eylem Butonları -->
+            <div class="action-buttons">
+                <button id="confirm-btn" class="btn btn-primary" disabled>
+                    Haritadan Konum Seçin
+                </button>
+                <button id="next-btn" class="btn btn-secondary hidden">
+                    Sonraki Hedef (Enter) →
+                </button>
+                <button id="reset-view-btn" class="btn btn-ghost" title="Kısayol: R tuşu">
+                    Türkiye Görünümüne Dön (R)
+                </button>
+            </div>
+        </aside>
+
+        <!-- Sağ Panel: İnteraktif Leaflet Haritası -->
+        <section class="map-wrapper">
+            <div id="map"></div>
+            <div class="map-hint">
+                İpucu: Tahmin pini bırakmak için haritaya tıklayın, onaylamak için <strong>Enter</strong>'a basın.
+            </div>
+        </section>
+    </main>
+
+    <!-- Başlangıç Ekranı Modalı -->
+    <div id="start-modal" class="modal-overlay">
+        <div class="modal-card">
+            <span class="logo-badge">WEBGIS GEO-GAME</span>
+            <h2>GeoTürkiye: Mekansal Tahmin</h2>
+            <p class="modal-desc">
+                Türkiye'nin önemli jeodezik, tarihi ve coğrafi noktalarını etiketleri gizlenmiş harita üzerinde <strong>75 saniye</strong> içinde bulmaya çalış!
+            </p>
+            <ul class="rules-list">
+                <li><strong>8 Tur:</strong> Her turda verilen coğrafi ve mühendislik ipuçlarından konumu tahmin et.</li>
+                <li><strong>Jeodezik Skor:</strong> Hata payın (km) ne kadar düşükse o kadar yüksek puan alırsın. <strong>15 km</strong> altı tam isabet <strong>+5 saniye</strong> kazandırır!</li>
+                <li><strong>3 Can Hakkı:</strong> 250 km'den fazla sapma yaparsan 1 can kaybedersin.</li>
+            </ul>
+            <button id="start-btn" class="btn btn-primary btn-large">Oyunu Başlat</button>
+        </div>
+    </div>
+
+    <!-- Oyun Sonu ve Chart.js Analiz Modalı -->
+    <div id="gameover-modal" class="modal-overlay hidden">
+        <div class="modal-card modal-wide">
+            <h2 id="gameover-title">Oyun Tamamlandı!</h2>
+            <div class="final-stats">
+                <div class="final-stat-item">
+                    <span>Toplam Skor</span>
+                    <strong id="final-score">0</strong>
+                </div>
+                <div class="final-stat-item">
+                    <span>Ortalama Sapma</span>
+                    <strong id="final-avg-error">0 km</strong>
+                </div>
+                <div class="final-stat-item">
+                    <span>En İyi Rekor</span>
+                    <strong id="final-highscore">0</strong>
+                </div>
+            </div>
+
+            <!-- Chart.js Grafik Alanı -->
+            <div class="chart-container">
+                <canvas id="results-chart"></canvas>
+            </div>
+
+            <button id="restart-btn" class="btn btn-primary btn-large">Tekrar Oyna</button>
+        </div>
+    </div>
+
+    <!-- Kütüphaneler: Leaflet, Turf.js ve Chart.js -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
