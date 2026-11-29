@@ -1,7 +1,3 @@
-/**
- * 1. AÇIK VERİ SETİ (Open GeoJSON Dataset - WGS84 / EPSG:4326)
- * Türkiye'nin coğrafi, tarihi ve mühendislik noktalarını içeren GeoJSON FeatureCollection
- */
 const TURKEY_GEOJSON_DATASET = {
     type: "FeatureCollection",
     features: [
@@ -14,7 +10,7 @@ const TURKEY_GEOJSON_DATASET = {
                 difficulty: "Orta",
                 elevation: "542 m",
                 region: "Güneydoğu Anadolu",
-                clue: "Fırat Nehri üzerinde kurulu, Türkiye'nin en büyük dolgu hacmine sahip hidroelektrik barajıdır. Adıyaman ve Şanlıurfa sınırları arasında yer alır."
+                clue: "Fırat Nehri üzerinde kurulu, Türkiye'nin en büyük dolgu hacmine sahip hidroelektrik barajıdır."
             }
         },
         {
@@ -38,7 +34,7 @@ const TURKEY_GEOJSON_DATASET = {
                 difficulty: "Kolay",
                 elevation: "906 m",
                 region: "İç Anadolu",
-                clue: "Başkent Ankara'nın Çankaya ilçesinde, adını geçmişte üzerinde bulunan gözlem istasyonundan alan Rasattepe'de konumlanan anıt mezardır."
+                clue: "Adını geçmişte üzerinde bulunan gözlem istasyonundan alan Rasattepe'de konumlanan anıt mezardır."
             }
         },
         {
@@ -50,7 +46,7 @@ const TURKEY_GEOJSON_DATASET = {
                 difficulty: "Kolay",
                 elevation: "25 m",
                 region: "Ege Bölgesi",
-                clue: "İzmir'in Selçuk ilçesinde bulunan, Celsus Kütüphanesi ve antik tiyatrosuyla ünlü liman kentidir."
+                clue: "Celsus Kütüphanesi ve 25.000 kişilik antik tiyatrosuyla ünlü, alüvyonlarla denizden uzaklaşmış antik liman kentidir."
             }
         },
         {
@@ -74,7 +70,7 @@ const TURKEY_GEOJSON_DATASET = {
                 difficulty: "Kolay",
                 elevation: "905 m",
                 region: "İç Anadolu",
-                clue: "Ankara, Konya ve Aksaray illerinin kesişiminde yer alan, kapalı havza özelliğindeki tektonik göldür."
+                clue: "Üç ilin sınırlarının kesişiminde yer alan, kapalı havza özelliğindeki sığ tektonik göldür."
             }
         },
         {
@@ -86,7 +82,7 @@ const TURKEY_GEOJSON_DATASET = {
                 difficulty: "Kolay",
                 elevation: "1.120 m",
                 region: "İç Anadolu",
-                clue: "Erciyes ve Hasan Dağı'nın püskürttüğü tüflerin erozyonuyla oluşan peribacaları ve kaya kiliseleriyle ünlü vadidir."
+                clue: "Volkanik tüflerin akarsu ve rüzgar erozyonuyla aşınması sonucu oluşan peribacaları ve kaya kiliseleriyle ünlü vadidir."
             }
         },
         {
@@ -98,7 +94,7 @@ const TURKEY_GEOJSON_DATASET = {
                 difficulty: "Kolay",
                 elevation: "365 m",
                 region: "Ege Bölgesi",
-                clue: "Denizli'de termal suların çökelttiği kalsiyum karbonat terasları ve hemen üzerindeki Hierapolis antik kentiyle bilinir."
+                clue: "Termal kaynak sularının çökelttiği beyaz kalsiyum karbonat terasları ve hemen üzerindeki Hierapolis antik kentiyle bilinir."
             }
         },
         {
@@ -110,7 +106,7 @@ const TURKEY_GEOJSON_DATASET = {
                 difficulty: "Orta",
                 elevation: "1.150 m",
                 region: "Karadeniz Bölgesi",
-                clue: "Trabzon'un Maçka ilçesinde, Altındere Vadisi'ne hakim Karadağ'ın sarp kayalıklarına inşa edilmiş manastırdır."
+                clue: "Altındere Vadisi'ne hakim sarp bir kaya yamacına inşa edilmiş tarihi Rum Ortodoks manastır kompleksidir."
             }
         },
         {
@@ -122,7 +118,7 @@ const TURKEY_GEOJSON_DATASET = {
                 difficulty: "Zor",
                 elevation: "1.950 m",
                 region: "Doğu Anadolu",
-                clue: "Ağrı'nın Doğubayazıt ilçesinde, Ağrı Dağı eteklerine hakim bir tepede kurulu Osmanlı dönemi saray kompleksidir."
+                clue: "Doğubayazıt ovasına hakim yüksek bir tepe üzerinde kurulu, merkezi ısıtma sistemine sahip Osmanlı sarayıdır."
             }
         },
         {
@@ -141,21 +137,362 @@ const TURKEY_GEOJSON_DATASET = {
             type: "Feature",
             geometry: { type: "Point", coordinates: [42.9522, 38.3414] },
             properties: {
-                name: "Akdamar Adası (Van Gölü)",
+                name: "Akdamar Adası",
                 category: "Hidrografya & Tarih",
                 difficulty: "Zor",
                 elevation: "1.650 m",
                 region: "Doğu Anadolu",
-                clue: "Türkiye'nin en büyük sodalı gölünün güneyinde, Gevaş açıklarında bulunan ve 10. yüzyıl kilisesiyle tanınan adadır."
+                clue: "Türkiye'nin en büyük sodalı gölünün güney kıyısına yakın konumlanan ve 10. yüzyıl taş kabartmalı kilisesiyle tanınan adadır."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [44.2983, 39.7025] },
+            properties: {
+                name: "Ağrı Dağı Zirvesi",
+                category: "Jeodezi & Zirve",
+                difficulty: "Kolay",
+                elevation: "5.137 m",
+                region: "Doğu Anadolu",
+                clue: "Üzerinde kalıcı takke buzulu bulunduran, Türkiye'nin en yüksek rakımlı volkanik dağıdır."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [35.4469, 38.5319] },
+            properties: {
+                name: "Erciyes Dağı Zirvesi",
+                category: "Jeodezi & Zirve",
+                difficulty: "Orta",
+                elevation: "3.917 m",
+                region: "İç Anadolu",
+                clue: "İç Anadolu Bölgesi'nin en yüksek dağı olan ve Kapadokya tüf tabakalarının oluşumunda rol oynayan sönmüş stratovolkandır."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [29.2219, 40.0703] },
+            properties: {
+                name: "Uludağ Zirvesi",
+                category: "Jeodezi & Zirve",
+                difficulty: "Orta",
+                elevation: "2.543 m",
+                region: "Marmara Bölgesi",
+                clue: "Antik çağda Mysia Olympos'u olarak bilinen, Marmara Bölgesi'nin en yüksek kütlesidir."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [41.1614, 40.8364] },
+            properties: {
+                name: "Kaçkar Dağı Zirvesi",
+                category: "Jeodezi & Zirve",
+                difficulty: "Zor",
+                elevation: "3.937 m",
+                region: "Karadeniz Bölgesi",
+                clue: "Doğu Karadeniz sıradağlarının en yüksek noktasıdır; buzul vadileri ve sirk gölleriyle karakteristik bir jeomorfoloji sunar."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [29.6789, 37.5514] },
+            properties: {
+                name: "Salda Gölü",
+                category: "Hidrografya",
+                difficulty: "Orta",
+                elevation: "1.140 m",
+                region: "Akdeniz Bölgesi",
+                clue: "Beyaz hidromanyezit kumsalları ve Mars'taki Jezero Krateri ile benzer mineral yapısıyla tanınan derin tektonik göldür."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [31.5167, 37.7667] },
+            properties: {
+                name: "Beyşehir Gölü",
+                category: "Hidrografya",
+                difficulty: "Orta",
+                elevation: "1.123 m",
+                region: "Akdeniz Bölgesi",
+                clue: "Göller Yöresi'nde yer alan, içerisindeki çok sayıda adacıkla dikkat çeken Türkiye'nin en büyük tatlı su gölüdür."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [43.2500, 41.0500] },
+            properties: {
+                name: "Çıldır Gölü",
+                category: "Hidrografya",
+                difficulty: "Zor",
+                elevation: "1.959 m",
+                region: "Doğu Anadolu",
+                clue: "Kış aylarında yüzeyi tamamen kalın bir buz tabakasıyla kaplanan yüksek platodaki tektonik set gölüdür."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [40.2936, 40.6194] },
+            properties: {
+                name: "Uzungöl",
+                category: "Jeomorfoloji",
+                difficulty: "Orta",
+                elevation: "1.090 m",
+                region: "Karadeniz Bölgesi",
+                clue: "Haldizen Deresi vadisinde yamaçlardan düşen kayaların dere önünü kapatmasıyla oluşmuş heyelan set gölüdür."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [27.4583, 37.5000] },
+            properties: {
+                name: "Bafa Gölü",
+                category: "Hidrografya",
+                difficulty: "Zor",
+                elevation: "2 m",
+                region: "Ege Bölgesi",
+                clue: "Büyük Menderes Nehri'nin taşıdığı alüvyonların eski Latmos Körfezi'nin önünü kapatmasıyla oluşmuş alüvyal set gölüdür."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [38.7556, 38.8069] },
+            properties: {
+                name: "Keban Barajı",
+                category: "Mühendislik & Enerji",
+                difficulty: "Zor",
+                elevation: "845 m",
+                region: "Doğu Anadolu",
+                clue: "Karasu ve Murat nehirlerinin birleştiği derin boğazda inşa edilen Türkiye'nin ilk dev hidroelektrik santrallerindendir."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [41.5225, 40.8181] },
+            properties: {
+                name: "Yusufeli Barajı",
+                category: "Mühendislik & Enerji",
+                difficulty: "Zor",
+                elevation: "710 m",
+                region: "Karadeniz Bölgesi",
+                clue: "Çoruh Nehri üzerinde 275 metre gövde yüksekliğiyle inşa edilen, Türkiye'nin en yüksek çift eğrilikli beton kemer barajıdır."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [26.6367, 40.3408] },
+            properties: {
+                name: "1915 Çanakkale Köprüsü",
+                category: "Ulaşım & Mühendislik",
+                difficulty: "Orta",
+                elevation: "334 m (Kule)",
+                region: "Marmara Bölgesi",
+                clue: "2.023 metrelik orta açıklığı ile dünyanın en uzun orta açıklıklı asma köprüsü unvanına sahip boğaz geçişidir."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [29.5153, 40.7550] },
+            properties: {
+                name: "Osmangazi Köprüsü",
+                category: "Ulaşım & Mühendislik",
+                difficulty: "Orta",
+                elevation: "252 m (Kule)",
+                region: "Marmara Bölgesi",
+                clue: "İzmit Körfezi'nin en dar noktası olan Dil Burnu ile Hersek Burnu arasında inşa edilmiş asma köprüdür."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [29.1114, 41.2028] },
+            properties: {
+                name: "Yavuz Sultan Selim Köprüsü",
+                category: "Ulaşım & Mühendislik",
+                difficulty: "Orta",
+                elevation: "322 m (Kule)",
+                region: "Marmara Bölgesi",
+                clue: "İstanbul Boğazı'nın Karadeniz çıkışına yakın konumda yer alan, karayolu ve demiryolunu aynı tabliyede taşıyan hibrit köprüdür."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [39.4036, 40.6656] },
+            properties: {
+                name: "Yeni Zigana Tüneli",
+                category: "Ulaşım & Mühendislik",
+                difficulty: "Zor",
+                elevation: "1.250 m",
+                region: "Karadeniz Bölgesi",
+                clue: "14,5 kilometrelik çift tüp uzunluğuyla Doğu Karadeniz kıyısını iç kesimlere bağlayan Türkiye'nin en uzun karayolu tünelidir."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [34.9431, 42.0986] },
+            properties: {
+                name: "İnceburun (En Kuzey Nokta)",
+                category: "Jeodezi & Uç Nokta",
+                difficulty: "Orta",
+                elevation: "15 m",
+                region: "Karadeniz Bölgesi",
+                clue: "42° 06' Kuzey enlemiyle Anadolu yarımadasının en kuzey ucunu oluşturan volkanik burundur."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [26.0639, 39.4792] },
+            properties: {
+                name: "Baba Burnu (En Batı Nokta)",
+                category: "Jeodezi & Uç Nokta",
+                difficulty: "Zor",
+                elevation: "20 m",
+                region: "Ege Bölgesi",
+                clue: "26° 04' Doğu boylamıyla hem Türkiye anakarasının hem de Asya kıtasının en batı ucunu oluşturan noktadır."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [44.8050, 39.6542] },
+            properties: {
+                name: "Dilucu (En Doğu Uç)",
+                category: "Jeodezi & Uç Nokta",
+                difficulty: "Zor",
+                elevation: "815 m",
+                region: "Doğu Anadolu",
+                clue: "44° 48' Doğu boylamında, Aras Nehri koridorunda Türkiye'nin en doğu ucunu oluşturan sınır noktasıdır."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [29.1153, 36.5494] },
+            properties: {
+                name: "Ölüdeniz Lagünü",
+                category: "Kıyı Jeomorfolojisi",
+                difficulty: "Kolay",
+                elevation: "0 m",
+                region: "Akdeniz Bölgesi",
+                clue: "Babadağ eteklerinde kıyı okunun bir koyun önünü kapatmasıyla oluşmuş durgun deniz kulağıdır."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [31.4547, 36.8131] },
+            properties: {
+                name: "Manavgat Şelalesi",
+                category: "Hidrografya",
+                difficulty: "Orta",
+                elevation: "35 m",
+                region: "Akdeniz Bölgesi",
+                clue: "Karstik yeraltı kaynaklarıyla beslenen nehrin, konglomera tabakaları üzerinden geniş bir cepheyle döküldüğü şelaledir."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [31.1722, 36.9389] },
+            properties: {
+                name: "Aspendos Antik Tiyatrosu",
+                category: "Antik Kent",
+                difficulty: "Orta",
+                elevation: "40 m",
+                region: "Akdeniz Bölgesi",
+                clue: "Akdeniz havzasında sahne binasıyla birlikte günümüze en sağlam ulaşmış Roma dönemi açık hava tiyatrosudur."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [34.6153, 40.0197] },
+            properties: {
+                name: "Hattuşa Antik Kenti",
+                category: "Antik Kent",
+                difficulty: "Orta",
+                elevation: "1.050 m",
+                region: "Karadeniz Bölgesi",
+                clue: "Aslanlı Kapı, Yer Kapı ve çivi yazılı tablet arşivleriyle bilinen Hitit İmparatorluğu'nun başkentidir."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [43.5728, 40.5075] },
+            properties: {
+                name: "Ani Arkeolojik Alanı",
+                category: "Tarih & Kültür",
+                difficulty: "Zor",
+                elevation: "1.460 m",
+                region: "Doğu Anadolu",
+                clue: "Arpaçay kanyonunun batı platosunda, sınır hattı üzerinde yer alan Orta Çağ ticaret kenti kalıntılarıdır."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [26.2389, 39.9575] },
+            properties: {
+                name: "Troya (Truva) Antik Kenti",
+                category: "Antik Kent",
+                difficulty: "Orta",
+                elevation: "30 m",
+                region: "Marmara Bölgesi",
+                clue: "Çanakkale Boğazı'nın Ege girişine hakim Hisarlık Tepesi'nde 9 farklı yerleşim katmanından oluşan höyüktür."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [32.6942, 41.2508] },
+            properties: {
+                name: "Safranbolu Tarihi Evleri",
+                category: "Kültürel Miras",
+                difficulty: "Orta",
+                elevation: "480 m",
+                region: "Karadeniz Bölgesi",
+                clue: "Kanyon vadiler içinde birbirinin manzarasını kapatmayacak şekilde konumlanan geleneksel Osmanlı ahşap karkas evleriyle ünlüdür."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [34.3036, 38.2533] },
+            properties: {
+                name: "Ihlara Vadisi",
+                category: "Jeomorfoloji",
+                difficulty: "Zor",
+                elevation: "1.180 m",
+                region: "İç Anadolu",
+                clue: "Hasan Dağı'ndan çıkan volkanik kayaçların Melendiz Çayı tarafından 14 kilometre boyunca derince aşındırılmasıyla oluşmuş kanyondur."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [37.8661, 37.0586] },
+            properties: {
+                name: "Zeugma Antik Kenti",
+                category: "Antik Kent",
+                difficulty: "Zor",
+                elevation: "380 m",
+                region: "Güneydoğu Anadolu",
+                clue: "Fırat Nehri kıyısında Roma döneminin önemli sınır garnizonu olan ve Çingene Kızı mozaiğiyle tanınan antik kenttir."
+            }
+        },
+        {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [41.4125, 37.7117] },
+            properties: {
+                name: "Hasankeyf Tarihi Yerleşimi",
+                category: "Tarih & Hidrografya",
+                difficulty: "Zor",
+                elevation: "520 m",
+                region: "Güneydoğu Anadolu",
+                clue: "Dicle Nehri kıyısındaki kalker kayalıklara oyulmuş mağara yerleşimleri ve tarihi köprü ayaklarıyla bilinen antik yerleşkedir."
             }
         }
     ]
 };
 
-/**
- * 2. CLOSURE (KAPANIS) YAPISI İLE OYUN DURUM YÖNETİCİSİ
- * Skor, can ve süre değişkenlerini dış müdahaleye karşı lexical scope içinde korur.
- */
+function shuffleArray(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
 function createGameStateController(totalRounds = 8, initialTime = 75, initialLives = 3) {
     let score = 0;
     let lives = initialLives;
@@ -164,6 +501,7 @@ function createGameStateController(totalRounds = 8, initialTime = 75, initialLiv
     let questions = [];
     let roundLogs = [];
     let roundStartTime = 0;
+    let lastSessionNames = new Set();
     let highScore = Number(localStorage.getItem("geoturkiye_highscore")) || 0;
 
     return {
@@ -173,10 +511,13 @@ function createGameStateController(totalRounds = 8, initialTime = 75, initialLiv
             timeLeft = initialTime;
             currentIndex = 0;
             roundLogs = [];
-            // Veri setini karıştır ve 8 soru seç
-            questions = [...datasetFeatures]
-                .sort(() => Math.random() - 0.5)
-                .slice(0, totalRounds);
+
+            const unseen = datasetFeatures.filter(f => !lastSessionNames.has(f.properties.name));
+            const seen = datasetFeatures.filter(f => lastSessionNames.has(f.properties.name));
+            const pool = [...shuffleArray(unseen), ...shuffleArray(seen)];
+
+            questions = shuffleArray(pool.slice(0, totalRounds));
+            lastSessionNames = new Set(questions.map(q => q.properties.name));
             roundStartTime = Date.now();
         },
         getCurrentQuestion() {
@@ -190,7 +531,6 @@ function createGameStateController(totalRounds = 8, initialTime = 75, initialLiv
             const target = questions[currentIndex];
             const [targetLon, targetLat] = target.geometry.coordinates;
 
-            // Turf.js ile iki WGS84 noktası arasındaki jeodezik mesafe (km) ve azimut açısı
             const fromPt = turf.point([guessLatLng.lng, guessLatLng.lat]);
             const toPt = turf.point([targetLon, targetLat]);
             const distanceKm = turf.distance(fromPt, toPt, { units: "kilometers" });
@@ -209,12 +549,10 @@ function createGameStateController(totalRounds = 8, initialTime = 75, initialLiv
                 roundPoints = Math.max(0, Math.round(1000 * Math.exp(-distanceKm / 180)));
             }
 
-            // Hızlı cevap bonusu (15 saniye altında)
             if (elapsedSec < 15 && roundPoints > 200) {
                 roundPoints += (15 - elapsedSec) * 10;
             }
 
-            // 250 km üzeri sapmada 1 can kaybı
             if (distanceKm > 250) {
                 lives = Math.max(0, lives - 1);
                 lifeLost = true;
@@ -262,7 +600,6 @@ function createGameStateController(totalRounds = 8, initialTime = 75, initialLiv
     };
 }
 
-// Global Değişkenler ve Harita Katmanları
 const gameState = createGameStateController(8, 75, 3);
 let map;
 let baseNoLabelsLayer;
@@ -276,7 +613,6 @@ let isAwaitingNext = false;
 let timerInterval = null;
 let resultsChart = null;
 
-// DOM Referansları
 const dom = {
     roundDisplay: document.getElementById("round-display"),
     timerDisplay: document.getElementById("timer-display"),
@@ -307,27 +643,24 @@ const dom = {
     finalHighscore: document.getElementById("final-highscore")
 };
 
-// Leaflet Haritasını Başlat
 function initMap() {
     map = L.map("map", {
         center: [39.0, 35.2],
         zoom: 6,
         minZoom: 5,
-        maxZoom: 14
+        maxZoom: 16
     });
 
-    // Oyun sırasında şehir isimlerini gizleyen harita altlığı
     baseNoLabelsLayer = L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png",
-        { attribution: "&copy; OpenStreetMap &copy; CARTO" }
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        { attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics" }
     ).addTo(map);
 
-    // Tahmin sonrası açılan etiket katmanı
     labelsRevealLayer = L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+        { attribution: "Labels &copy; Esri" }
     );
 
-    // EVENT HANDLER 1: Haritaya tıklama olayı (Tahmin pini yerleştirme)
     map.on("click", handleMapClick);
 }
 
@@ -345,14 +678,12 @@ function handleMapClick(e) {
     dom.confirmBtn.textContent = "Tahmini Onayla (Enter)";
 }
 
-// Azimut açısını pusula yönüne çevir
 function bearingToCardinal(deg) {
     const normalized = (deg + 360) % 360;
     const dirs = ["Kuzey", "Kuzeydoğu", "Doğu", "Güneydoğu", "Güney", "Güneybatı", "Batı", "Kuzeybatı"];
     return dirs[Math.round(normalized / 45) % 8];
 }
 
-// DOM Arayüzünü Güncelle
 function updateHUD() {
     const snap = gameState.getSnapshot();
     dom.roundDisplay.textContent = `${snap.roundNumber} / ${snap.totalRounds}`;
@@ -403,7 +734,6 @@ function handleConfirmGuess() {
     const result = gameState.evaluateGuess(selectedLatLng);
     labelsRevealLayer.addTo(map);
 
-    // Gerçek konumu ve jeodezik hata çizgisini haritada göster
     targetMarker = L.circleMarker(result.targetLatLng, {
         radius: 9,
         fillColor: "#22c55e",
@@ -427,7 +757,6 @@ function handleConfirmGuess() {
 
     map.fitBounds(connectionLine.getBounds(), { padding: [60, 60], maxZoom: 9 });
 
-    // Geri bildirim kartını DOM'a yaz
     const cardinal = bearingToCardinal(result.bearingDeg);
     dom.feedbackPanel.classList.remove("hidden");
 
@@ -499,7 +828,6 @@ function endGame(reasonTitle) {
     renderAnalyticsChart(snap.roundLogs);
 }
 
-// Chart.js ile Oyun Sonu Mekansal Performans Analizi
 function renderAnalyticsChart(logs) {
     const ctx = document.getElementById("results-chart").getContext("2d");
     if (resultsChart) {
@@ -556,14 +884,12 @@ function renderAnalyticsChart(logs) {
     });
 }
 
-// EVENT HANDLER 2: Buton Tıklama Olayları
 dom.startBtn.addEventListener("click", startNewGame);
 dom.restartBtn.addEventListener("click", startNewGame);
 dom.confirmBtn.addEventListener("click", handleConfirmGuess);
 dom.nextBtn.addEventListener("click", handleNextRound);
 dom.resetViewBtn.addEventListener("click", () => map.flyTo([39.0, 35.2], 6));
 
-// EVENT HANDLER 3: Klavye Kısayolları (Enter & R)
 document.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
         if (!isAwaitingNext && !dom.confirmBtn.disabled) {
@@ -576,6 +902,5 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
-// Başlangıçta rekoru göster ve haritayı kur
 dom.highscoreDisplay.textContent = localStorage.getItem("geoturkiye_highscore") || "0";
 initMap();
